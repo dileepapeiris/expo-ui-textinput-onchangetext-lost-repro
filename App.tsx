@@ -49,3 +49,6 @@ export default function App() {
             />
             <Button label="Compare" onPress={compare} />
             <Button label="Clear" onPress={clear} />
+          </FieldGroup.Section>
+        </FieldGroup>
+      </Host>
