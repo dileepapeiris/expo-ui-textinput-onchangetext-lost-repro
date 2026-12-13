@@ -92,6 +92,9 @@ export default function App() {
             {mode === 'secure' && <SecureField text={swiftText} placeholder="Password" onTextChange={onChangeText} />}
             {mode === 'filter' && <TextField text={swiftText} placeholder="Digits only (worklet)" onTextChange={filter} />}
             {mode === 'mask' && <TextField text={swiftText} placeholder="Phone mask (worklet)" onTextChange={mask} />}
+            {mode === 'max' && (
+              <TextInput value={text} placeholder="maxLength 10" maxLength={10} autoCapitalize="none" autoCorrect={false} onChangeText={onChangeText} />
+            )}
             <Button label="Compare" onPress={compare} />
             <Button label="Clear" onPress={clear} />
           </FieldGroup.Section>
