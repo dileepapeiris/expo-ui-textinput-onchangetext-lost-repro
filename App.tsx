@@ -44,6 +44,13 @@ export default function App() {
     scheduleOnRN(onWorklet, value, digits);
   };
 
+  const mask = (value: string) => {
+    'worklet';
+    const masked = phoneMask(value);
+    if (masked !== value) text.set(masked);
+    scheduleOnRN(onWorklet, value, masked);
+  };
+
   const compare = () => {
     const inField = text.get();
     const run = { n: runs.length + 1, inField, delivered: delivered.current };
