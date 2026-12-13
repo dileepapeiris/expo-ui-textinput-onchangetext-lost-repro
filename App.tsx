@@ -30,3 +30,5 @@ export default function App() {
     setLast('');
     setCalls(0);
   };
+
+  const mismatches = runs.filter((r) => r.inField !== r.delivered).length;
