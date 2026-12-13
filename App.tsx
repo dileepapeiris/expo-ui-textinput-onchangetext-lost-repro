@@ -55,7 +55,7 @@ export default function App() {
     const inField = text.get();
     const run = { n: runs.length + 1, inField, delivered: delivered.current };
     setRuns([run, ...runs]);
-    console.log(JSON.stringify(run));
+    console.log(JSON.stringify({ mode, ...run }));
   };
 
   const clear = () => {
