@@ -76,8 +76,14 @@ export default function App() {
   return (
     <View style={styles.root}>
       <Text style={styles.title}>expo/expo#55435 · {mode}</Text>
-      <Text style={styles.hint}>Type fast, wait, then press Compare.</Text>
-      <Host style={styles.host}>
+      <View style={styles.modes}>
+        {MODES.map((m) => (
+          <Pressable key={m} onPress={() => pick(m)} style={[styles.mode, m === mode && styles.modeOn]}>
+            <Text style={[styles.modeText, m === mode && styles.modeTextOn]}>{m}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <Host key={mode} style={styles.host}>
         <FieldGroup>
           <FieldGroup.Section>
             <TextInput
