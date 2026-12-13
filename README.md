@@ -174,6 +174,19 @@ one text at normal speed.
 | `SecureField` | iPhone 17 Pro, iOS 26.5 | 45 | 0 |
 | `TextField`, iOS 17 path (`#available` forced to the `else` branch) | iPhone Duo, iOS 27.1 | 45 | 0 |
 
+Worklets at 60 ms per key, all three builds:
+
+| Case | Typed | Field and state |
+| --- | --- | --- |
+| Digit filter | `1a2b3` | `123` |
+| Phone mask, 11th digit | `55512345678` | `(555) 123-4567` |
+| Phone mask after **Clear** | `2125550199` | `(212) 555-0199` |
+| `maxLength={10}` | 15 letters | 10 letters |
+
+At 5 ms per key the filter worklet can still miss an edit when two land in one frame (the `onChange` per-frame limit,
+unchanged by the fix), so a few letters stay in the field that the worklet never saw. The JS event path has no such
+limit.
+
 
 ## Workaround
 
