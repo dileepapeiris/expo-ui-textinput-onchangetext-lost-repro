@@ -57,3 +57,7 @@ export default function App() {
           onChangeText: {calls} calls · last {last.length} chars
         </Text>
         <Text style={styles.mono}>{last || '(nothing yet)'}</Text>
+        <Text style={styles.line}>
+          runs {runs.length} · mismatches {mismatches}
+        </Text>
+      </View>
