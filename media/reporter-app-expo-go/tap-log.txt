@@ -1,0 +1,95 @@
+# Reporter's app (vianneymougang/expo-ui-textinput-lost-change) in Expo Go 58.0.9, iPhone Duo iOS 27.1 — 30 runs at 5 ms per key
+12:33:50 run start: 30 runs, 20 letters each, 5 ms per key
+12:33:52 run 01 type "unnmfwipzifxmpavchhq"
+12:33:58 run 01 compared
+12:33:58 run 02 type "lyfmxyhattimhmjrbbhq"
+12:34:03 run 02 compared
+12:34:03 run 03 type "aohmilauivxrvycrgwbe"
+12:34:09 run 03 compared
+12:34:09 run 04 type "wdnmvlqqbpbzesazgrub"
+12:34:14 run 04 compared
+12:34:14 run 05 type "mkhnuovsizccyfdrzqpn"
+12:34:20 run 05 compared
+12:34:20 run 06 type "hhpuzrezzhqzybdorhka"
+12:34:25 run 06 compared
+12:34:25 run 07 type "epvrhxbrppfregfqchuu"
+12:34:31 run 07 compared
+12:34:31 run 08 type "rsaxephbpyafpbpoxvtt"
+12:34:36 run 08 compared
+12:34:36 run 09 type "wyzizfzgkegtbaczmvra"
+12:34:42 run 09 compared
+12:34:42 run 10 type "xdcvchetgpkfmxkzaevr"
+12:34:47 run 10 compared
+12:34:47 run 11 type "btcwygicceqnaflhdpeq"
+12:34:53 run 11 compared
+12:34:53 run 12 type "ecbmiklbkjjibajvrudz"
+12:34:58 run 12 compared
+12:34:58 run 13 type "sothefhykhnkhvkesepl"
+12:35:03 run 13 compared
+12:35:03 run 14 type "edybxbrlirblswbeovqt"
+12:35:09 run 14 compared
+12:35:09 run 15 type "zdlpwbornybcvwilunat"
+12:35:14 run 15 compared
+12:35:14 run 16 type "aatgfzqwaxfhaxumjhgs"
+12:35:20 run 16 compared
+12:35:20 run 17 type "wrqahqonuhzsfjlyfwpu"
+12:35:25 run 17 compared
+12:35:25 run 18 type "vcoxyfiaaeyvegiqexgp"
+12:35:31 run 18 compared
+12:35:31 run 19 type "uvfxbkpfpyqvknbcxmrx"
+12:35:36 run 19 compared
+12:35:36 run 20 type "cnxiirnfnftlepfptybk"
+12:35:42 run 20 compared
+12:35:42 run 21 type "ygpifhcvnvypkduaftme"
+12:35:47 run 21 compared
+12:35:47 run 22 type "devoakniplmcfwernard"
+12:35:53 run 22 compared
+12:35:53 run 23 type "oncutcdmmjpumhndwjds"
+12:35:58 run 23 compared
+12:35:58 run 24 type "nbovuliyjupkhzzrxwkr"
+12:36:04 run 24 compared
+12:36:04 run 25 type "yseaxtoztcmxsiqxbkug"
+12:36:09 run 25 compared
+12:36:09 run 26 type "xgwyiktznqcbyqembook"
+12:36:14 run 26 compared
+12:36:14 run 27 type "crzpblhjtbevxeohzvtu"
+12:36:20 run 27 compared
+12:36:20 run 28 type "vlmnmylmjhjrlmjhbdgy"
+12:36:25 run 28 compared
+12:36:25 run 29 type "fipstngmriokicxwuvgg"
+12:36:31 run 29 compared
+12:36:31 run 30 type "ghupunypdrknbtvmqeno"
+12:36:36 run 30 compared
+12:36:36 run end
+
+# console.log per run
+run 01: field 20, onChangeText 20
+run 02: field 40, onChangeText 40
+run 03: field 60, onChangeText 60
+run 04: field 80, onChangeText 79, missing 'b'
+run 05: field 100, onChangeText 100
+run 06: field 120, onChangeText 120
+run 07: field 140, onChangeText 140
+run 08: field 160, onChangeText 160
+run 09: field 180, onChangeText 180
+run 10: field 200, onChangeText 199, missing 'r'
+run 11: field 220, onChangeText 219, missing 'q'
+run 12: field 240, onChangeText 239, missing 'z'
+run 13: field 260, onChangeText 260
+run 14: field 280, onChangeText 280
+run 15: field 300, onChangeText 298, missing 'at'
+run 16: field 320, onChangeText 320
+run 17: field 340, onChangeText 340
+run 18: field 360, onChangeText 360
+run 19: field 380, onChangeText 378, missing 'rx'
+run 20: field 400, onChangeText 400
+run 21: field 420, onChangeText 420
+run 22: field 440, onChangeText 439, missing 'd'
+run 23: field 460, onChangeText 460
+run 24: field 480, onChangeText 480
+run 25: field 500, onChangeText 500
+run 26: field 520, onChangeText 520
+run 27: field 540, onChangeText 540
+run 28: field 560, onChangeText 560
+run 29: field 580, onChangeText 579, missing 'g'
+run 30: field 600, onChangeText 600
