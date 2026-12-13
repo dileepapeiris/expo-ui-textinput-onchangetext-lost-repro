@@ -75,3 +75,22 @@ The app is [App.tsx](App.tsx). `TextInput` gets `value={useNativeState('')}`, `a
 - When keys come fast, `onChangeText` is called fewer times than letters typed (67 calls for 100 letters on iOS 27.1
   at 5 ms per key, 464 calls for 640 letters on iOS 26.5 at 2 ms), so SwiftUI is coalescing changes.
 - At the speed a hand types (40 ms and slower) no run failed here. The reporter saw it at typing speed on iOS 27.2.
+
+## Media
+
+iOS 27.1, iPhone Duo (`media/ios27/`)
+
+- [run-05-missing-letter.gif](media/ios27/run-05-missing-letter.gif): run 5 typed, 3 s wait, Compare shows
+  `DIFFERENT: field 100, onChangeText 99 · missing "h"`.
+- [run-05-typed-vs-compared.png](media/ios27/run-05-typed-vs-compared.png): the two screenshots of run 5 side by side.
+- [recording.mp4](media/ios27/recording.mp4): all 45 runs (4 min 17 s).
+- Screenshots `NN-typed.png` and `NN-compared.png` for runs 1, 5, 9, 12, 30 and 45, [tap-log.txt](media/ios27/tap-log.txt).
+
+iOS 26.5, iPhone 17 Pro (`media/ios26/`)
+
+- [run-32-missing-letters.gif](media/ios26/run-32-missing-letters.gif): run 32, `field 640, onChangeText 638 · missing "xc"`.
+- [run-32-typed-vs-compared.png](media/ios26/run-32-typed-vs-compared.png)
+- [recording.mp4](media/ios26/recording.mp4): all 45 runs (4 min 13 s).
+- Screenshots for runs 30, 32, 38 and 45, [tap-log.txt](media/ios26/tap-log.txt).
+
+![run 5 on iOS 27.1](media/ios27/run-05-typed-vs-compared.png)
