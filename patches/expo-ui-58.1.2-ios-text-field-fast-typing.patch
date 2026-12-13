@@ -18,25 +18,24 @@
    private var swiftUIAxis: Axis {
      props.axis == .vertical ? .vertical : .horizontal
    }
-@@ -158,8 +156,11 @@
+@@ -158,8 +156,12 @@
        set: { newValue in
          let current = (state.value as? String) ?? ""
          guard newValue != current else { return }
 -        userMutatingState = true
--        state.value = newValue
++        textManager.lastTypedText = newValue
+         state.value = newValue
 +        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
-+        state.value = text
 +        guard text != current else { return }
 +        props.onTextChange(["value": text])
 +        props.onTextChangeSync?.invoke(arguments: [text])
        }
      )
    }
-@@ -191,16 +192,6 @@
-           isFocused = true
+@@ -192,14 +194,10 @@
          }
        }
--      .onChange(of: state.value as? String) { newValue in
+       .onChange(of: state.value as? String) { newValue in
 -        guard userMutatingState else { return }
 -        if let max = props.maxLength, let str = newValue, str.utf16.count > max {
 -          state.value = str.prefix(utf16Count: max)
@@ -45,11 +44,14 @@
 -        userMutatingState = false
 -        props.onTextChange(["value": newValue])
 -        props.onTextChangeSync?.invoke(arguments: [newValue])
--      }
++        guard newValue == textManager.lastTypedText, let max = props.maxLength, let str = newValue, str.utf16.count > max else { return }
++        let cut = str.prefix(utf16Count: max)
++        textManager.lastTypedText = cut
++        state.value = cut
+       }
        .onChange(of: textManager.isFocused) { newValue in
          isFocused = newValue
-       }
-@@ -222,8 +213,6 @@
+@@ -222,8 +220,6 @@
    let promptText: Text?
  
    @State private var localSelection: SwiftUI.TextSelection?
@@ -58,40 +60,40 @@
  
    private var swiftUIAxis: Axis {
      props.axis == .vertical ? .vertical : .horizontal
-@@ -235,8 +224,12 @@
+@@ -235,8 +231,12 @@
        set: { newValue in
          let current = (state.value as? String) ?? ""
          guard newValue != current else { return }
 -        userMutatingState = true
--        state.value = newValue
++        textManager.lastTypedText = newValue
+         state.value = newValue
 +        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
-+        state.value = text
 +        guard text != current else { return }
-+        textManager.lastTypedText = text
 +        props.onTextChange(["value": text])
 +        props.onTextChangeSync?.invoke(arguments: [text])
        }
      )
    }
-@@ -294,18 +287,9 @@
+@@ -294,18 +294,16 @@
        props.onSelectionChange(["start": start, "end": end])
      }
      .onChange(of: state.value as? String) { newValue in
 -      guard userMutatingState else {
--        // The text was replaced from JS; drop the selection so indices built for the old string are never validated against the new one.
--        localSelection = nil
--        return
--      }
--      if let max = props.maxLength, let str = newValue, str.utf16.count > max {
++      guard newValue == textManager.lastTypedText else {
+         // The text was replaced from JS; drop the selection so indices built for the old string are never validated against the new one.
+         localSelection = nil
+         return
+       }
+       if let max = props.maxLength, let str = newValue, str.utf16.count > max {
 -        state.value = str.prefix(utf16Count: max)
 -        return
--      }
++        let cut = str.prefix(utf16Count: max)
++        textManager.lastTypedText = cut
++        state.value = cut
+       }
 -      userMutatingState = false
 -      props.onTextChange(["value": newValue])
 -      props.onTextChangeSync?.invoke(arguments: [newValue])
-+      guard newValue != textManager.lastTypedText else { return }
-+      // The text was replaced from JS; drop the selection so indices built for the old string are never validated against the new one.
-+      localSelection = nil
      }
      .onChange(of: textManager.isFocused) { newValue in
        isFocused = newValue

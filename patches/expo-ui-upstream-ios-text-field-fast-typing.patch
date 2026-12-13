@@ -1,8 +1,16 @@
 diff --git a/packages/expo-ui/ios/SecureFieldView.swift b/packages/expo-ui/ios/SecureFieldView.swift
-index 8a6b3c9af64..acf95222630 100644
+index 8a6b3c9af64..5f3f1c84b3d 100644
 --- a/packages/expo-ui/ios/SecureFieldView.swift
 +++ b/packages/expo-ui/ios/SecureFieldView.swift
-@@ -86,17 +86,17 @@ private struct StatefulSecureField: View {
+@@ -18,6 +18,7 @@ public struct SecureFieldProps {
+ public final class SecureFieldState: ViewState<SecureFieldProps>, ExpoSwiftUI.FocusableView {
+   let fallbackText = ObservableState(value: "")
+   @Published var isFocused = false
++  var lastTypedText: String?
+ 
+   var effectiveText: ObservableState {
+     props.text ?? fallbackText
+@@ -86,17 +87,18 @@ private struct StatefulSecureField: View {
    @FocusState.Binding var isFocused: Bool
    let promptText: Text?
  
@@ -16,20 +24,19 @@ index 8a6b3c9af64..acf95222630 100644
          let current = (textState.value as? String) ?? ""
          guard newValue != current else { return }
 -        userMutatingState = true
--        textState.value = newValue
++        viewState.lastTypedText = newValue
+         textState.value = newValue
 +        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
-+        textState.value = text
 +        guard text != current else { return }
 +        props.onTextChange(TextChangeEvent(value: text))
 +        props.onTextChangeSync?.invoke(arguments: [text])
        }
      )
    }
-@@ -113,17 +113,6 @@ private struct StatefulSecureField: View {
-         isFocused = true
+@@ -114,15 +116,10 @@ private struct StatefulSecureField: View {
        }
      }
--    .onChange(of: textState.value as? String) { newValue in
+     .onChange(of: textState.value as? String) { newValue in
 -      guard userMutatingState else { return }
 -      let str = newValue ?? ""
 -      if let max = props.maxLength, str.utf16.count > max {
@@ -39,12 +46,15 @@ index 8a6b3c9af64..acf95222630 100644
 -      userMutatingState = false
 -      props.onTextChange(TextChangeEvent(value: str))
 -      props.onTextChangeSync?.invoke(arguments: [str])
--    }
++      guard newValue == viewState.lastTypedText, let max = props.maxLength, let str = newValue, str.utf16.count > max else { return }
++      let cut = str.prefix(utf16Count: max)
++      viewState.lastTypedText = cut
++      textState.value = cut
+     }
      .onChange(of: viewState.isFocused) { newValue in
        isFocused = newValue
-     }
 diff --git a/packages/expo-ui/ios/TextFieldView.swift b/packages/expo-ui/ios/TextFieldView.swift
-index dbfa8eaa58b..909758cc017 100644
+index dbfa8eaa58b..0c06a6b8820 100644
 --- a/packages/expo-ui/ios/TextFieldView.swift
 +++ b/packages/expo-ui/ios/TextFieldView.swift
 @@ -43,6 +43,7 @@ public final class TextFieldState: ViewState<TextFieldProps>, ExpoSwiftUI.Focusa
@@ -65,25 +75,24 @@ index dbfa8eaa58b..909758cc017 100644
    private var swiftUIAxis: Axis {
      props.axis == .vertical ? .vertical : .horizontal
    }
-@@ -187,8 +185,11 @@ private struct StatefulTextField: View {
+@@ -187,8 +185,12 @@ private struct StatefulTextField: View {
        set: { newValue in
          let current = (textState.value as? String) ?? ""
          guard newValue != current else { return }
 -        userMutatingState = true
--        textState.value = newValue
++        viewState.lastTypedText = newValue
+         textState.value = newValue
 +        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
-+        textState.value = text
 +        guard text != current else { return }
 +        props.onTextChange(TextChangeEvent(value: text))
 +        props.onTextChangeSync?.invoke(arguments: [text])
        }
      )
    }
-@@ -220,17 +221,6 @@ private struct StatefulTextField: View {
-           isFocused = true
+@@ -221,15 +223,10 @@ private struct StatefulTextField: View {
          }
        }
--      .onChange(of: textState.value as? String) { newValue in
+       .onChange(of: textState.value as? String) { newValue in
 -        guard userMutatingState else { return }
 -        let str = newValue ?? ""
 -        if let max = props.maxLength, str.utf16.count > max {
@@ -93,11 +102,14 @@ index dbfa8eaa58b..909758cc017 100644
 -        userMutatingState = false
 -        props.onTextChange(TextChangeEvent(value: str))
 -        props.onTextChangeSync?.invoke(arguments: [str])
--      }
++        guard newValue == viewState.lastTypedText, let max = props.maxLength, let str = newValue, str.utf16.count > max else { return }
++        let cut = str.prefix(utf16Count: max)
++        viewState.lastTypedText = cut
++        textState.value = cut
+       }
        .onChange(of: viewState.isFocused) { newValue in
          isFocused = newValue
-       }
-@@ -252,8 +242,6 @@ private struct StatefulSelectableTextField: View {
+@@ -252,8 +249,6 @@ private struct StatefulSelectableTextField: View {
    let promptText: Text?
  
    @State private var localSelection: SwiftUI.TextSelection?
@@ -106,41 +118,42 @@ index dbfa8eaa58b..909758cc017 100644
  
    private var swiftUIAxis: Axis {
      props.axis == .vertical ? .vertical : .horizontal
-@@ -265,8 +253,12 @@ private struct StatefulSelectableTextField: View {
+@@ -265,8 +260,12 @@ private struct StatefulSelectableTextField: View {
        set: { newValue in
          let current = (textState.value as? String) ?? ""
          guard newValue != current else { return }
 -        userMutatingState = true
--        textState.value = newValue
++        viewState.lastTypedText = newValue
+         textState.value = newValue
 +        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
-+        textState.value = text
 +        guard text != current else { return }
-+        viewState.lastTypedText = text
 +        props.onTextChange(TextChangeEvent(value: text))
 +        props.onTextChangeSync?.invoke(arguments: [text])
        }
      )
    }
-@@ -324,19 +316,9 @@ private struct StatefulSelectableTextField: View {
+@@ -324,19 +323,16 @@ private struct StatefulSelectableTextField: View {
        props.onSelectionChange(TextSelectionChangeEvent(start: start, end: end))
      }
      .onChange(of: textState.value as? String) { newValue in
 -      guard userMutatingState else {
--        // The text was replaced from JS; drop the selection so indices built for the old string are never validated against the new one.
--        localSelection = nil
--        return
--      }
++      guard newValue == viewState.lastTypedText else {
+         // The text was replaced from JS; drop the selection so indices built for the old string are never validated against the new one.
+         localSelection = nil
+         return
+       }
 -      let str = newValue ?? ""
 -      if let max = props.maxLength, str.utf16.count > max {
 -        textState.value = str.prefix(utf16Count: max)
 -        return
--      }
++      if let max = props.maxLength, let str = newValue, str.utf16.count > max {
++        let cut = str.prefix(utf16Count: max)
++        viewState.lastTypedText = cut
++        textState.value = cut
+       }
 -      userMutatingState = false
 -      props.onTextChange(TextChangeEvent(value: str))
 -      props.onTextChangeSync?.invoke(arguments: [str])
-+      guard newValue != viewState.lastTypedText else { return }
-+      // The text was replaced from JS; drop the selection so indices built for the old string are never validated against the new one.
-+      localSelection = nil
      }
      .onChange(of: viewState.isFocused) { newValue in
        isFocused = newValue
