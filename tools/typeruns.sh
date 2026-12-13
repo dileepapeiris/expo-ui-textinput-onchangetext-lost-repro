@@ -14,7 +14,7 @@ $T/simtouch tap ${=$(mac $FX $FY)}; sleep 1.5
 shot 00-focused
 for i in $(seq 1 $RUNS); do
   n=$(printf %02d $i)
-  word=$(LC_ALL=C tr -dc a-z </dev/urandom | head -c 20)
+  word=$(LC_ALL=C tr -dc ${CHARS:-a-z} </dev/urandom | head -c 20)
   log "run $n type \"$word\""
   $T/simkey type "$word" $IV
   sleep 3
