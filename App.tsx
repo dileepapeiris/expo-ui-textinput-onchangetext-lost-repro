@@ -47,3 +47,5 @@ export default function App() {
               autoCorrect={false}
               onChangeText={onChangeText}
             />
+            <Button label="Compare" onPress={compare} />
+            <Button label="Clear" onPress={clear} />
