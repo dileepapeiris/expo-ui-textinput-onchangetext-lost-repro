@@ -12,6 +12,7 @@ Reproduced on 12/13/26 on the iOS 27.1 and iOS 26.5 simulators with a developmen
 | --- | --- |
 | expo | 58.1.3 |
 | @expo/ui | 58.1.2 |
+| react-native-worklets | 0.13.0 (added for the worklet modes) |
 | expo-modules-core | 58.2.2 |
 | react-native | 0.88.2 |
 | react | 19.3.0 |
