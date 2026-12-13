@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "expo-ui-textinput-onchangetext-lost-repro",
+    "name": "TextInput onChangeText lost repro",
     "slug": "expo-ui-textinput-onchangetext-lost-repro",
     "version": "1.0.0",
     "orientation": "portrait",
