@@ -69,3 +69,6 @@ export default function App() {
           </Text>
         ))}
       </ScrollView>
+    </View>
+  );
+}
