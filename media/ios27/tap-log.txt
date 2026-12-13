@@ -1,0 +1,95 @@
+# iPhone Duo, iOS 27.1 — 30 runs at 5 ms per key, then 15 runs at 2 ms
+12:15:22 run start: 30 runs, 20 letters each, 5 ms per key
+12:15:24 run 01 type "aveojxnjhqmdocosggqp"
+12:15:30 run 01 compared
+12:15:30 run 02 type "vyspisfhiheoplrxenpi"
+12:15:35 run 02 compared
+12:15:35 run 03 type "qlhqblksqjvrqddiwpgq"
+12:15:41 run 03 compared
+12:15:41 run 04 type "jblnxmbmyksyedspvvgf"
+12:15:46 run 04 compared
+12:15:46 run 05 type "qgbawljbehuljwkfkyah"
+12:15:52 run 05 compared
+12:15:52 run 06 type "klafjclmnvvjnvepgbac"
+12:15:57 run 06 compared
+12:15:57 run 07 type "hzdcbccryyfxxpfwyukf"
+12:16:03 run 07 compared
+12:16:03 run 08 type "bfahwbodqceeanumlioo"
+12:16:08 run 08 compared
+12:16:08 run 09 type "wwsozciiqqhexkjfdfhj"
+12:16:14 run 09 compared
+12:16:14 run 10 type "noptafthyfwcafvtzfzm"
+12:16:19 run 10 compared
+12:16:19 run 11 type "prbbjofrmpvzkarsgggf"
+12:16:25 run 11 compared
+12:16:25 run 12 type "tthjukvhtowzzdwwnzzr"
+12:16:30 run 12 compared
+12:16:30 run 13 type "cffmgxxkcvwzmqyuldok"
+12:16:36 run 13 compared
+12:16:36 run 14 type "iykfwwhjmgrqergzbjnu"
+12:16:41 run 14 compared
+12:16:41 run 15 type "gmugubgoecrccfrbbsou"
+12:16:47 run 15 compared
+12:16:47 run 16 type "tdwnzwwnjdjbljttcdjf"
+12:16:52 run 16 compared
+12:16:52 run 17 type "lsqobjjxaejfddcuxgml"
+12:16:58 run 17 compared
+12:16:58 run 18 type "bneldwzsrnbdggneymey"
+12:17:03 run 18 compared
+12:17:03 run 19 type "scbpuogukppcmektumga"
+12:17:09 run 19 compared
+12:17:09 run 20 type "oscbzbgyvdblhpatlabw"
+12:17:14 run 20 compared
+12:17:14 run 21 type "pdlylfgbiczxvdueulgu"
+12:17:20 run 21 compared
+12:17:20 run 22 type "ahdpiemymapjhgzjwgjx"
+12:17:25 run 22 compared
+12:17:25 run 23 type "bjiifrzayeyivtjxdmht"
+12:17:31 run 23 compared
+12:17:31 run 24 type "mvbcslzlgdujatlkstpi"
+12:17:36 run 24 compared
+12:17:36 run 25 type "xhwkjykcbkdeoydjrljh"
+12:17:42 run 25 compared
+12:17:42 run 26 type "mcfzfzkpkhiyebwxcflg"
+12:17:47 run 26 compared
+12:17:47 run 27 type "ehmhhoiuoojcazjanyon"
+12:17:53 run 27 compared
+12:17:53 run 28 type "yhtwadlsgjbbkfjqdubr"
+12:17:58 run 28 compared
+12:17:58 run 29 type "aaxnsnwutfkfqbkjwvhj"
+12:18:04 run 29 compared
+12:18:04 run 30 type "wdkorvxbodpzfjmdfcfx"
+12:18:09 run 30 compared
+12:18:09 run end
+12:18:10 run start: 15 runs, 20 letters each, 2 ms per key
+12:18:13 run 01 type "edibnhkgszauybqrgpux"
+12:18:18 run 01 compared
+12:18:18 run 02 type "hiwokiogeozpleiwjdvg"
+12:18:23 run 02 compared
+12:18:23 run 03 type "oukghobqoxyyaibupsft"
+12:18:29 run 03 compared
+12:18:29 run 04 type "ajmqgrthvupcxrqfplbr"
+12:18:34 run 04 compared
+12:18:34 run 05 type "ppievnilhthodtasygxz"
+12:18:39 run 05 compared
+12:18:39 run 06 type "klfhwhbvytvbqsdwdyxb"
+12:18:45 run 06 compared
+12:18:45 run 07 type "rsdlmzdcrphcyjjasnuh"
+12:18:50 run 07 compared
+12:18:50 run 08 type "fcipznzmqeuhjafbsfgk"
+12:18:56 run 08 compared
+12:18:56 run 09 type "mmrixuouyfeqywkqwrnp"
+12:19:01 run 09 compared
+12:19:01 run 10 type "dhtrhidgeivkbbbquahi"
+12:19:06 run 10 compared
+12:19:06 run 11 type "efoxraawxzeezdksoscw"
+12:19:12 run 11 compared
+12:19:12 run 12 type "ahawydvxivsdfjznulwd"
+12:19:17 run 12 compared
+12:19:17 run 13 type "monycglchvkiwnijmtin"
+12:19:22 run 13 compared
+12:19:22 run 14 type "zwkaaifhtyabgbxtyldz"
+12:19:28 run 14 compared
+12:19:28 run 15 type "sbatqiqestwthvcyiaxu"
+12:19:33 run 15 compared
+12:19:33 run end
