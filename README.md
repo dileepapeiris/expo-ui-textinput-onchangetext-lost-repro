@@ -19,3 +19,25 @@ Reproduced on 12/13/26 on the iOS 27.1 and iOS 26.5 simulators with a developmen
 | Simulators | iPhone Duo, iOS 27.1 · iPhone 17 Pro, iOS 26.5 |
 
 Full list in [media/versions.txt](media/versions.txt).
+
+## Run it
+
+```sh
+npm install
+npx expo run:ios
+```
+
+Tap the field, type 20 letters as fast as you can on the Mac keyboard, wait about 3 s, then press **Compare**.
+Keep typing and comparing. **Clear** empties the field and forgets the runs.
+
+The scripted version used for the numbers below (DeviceHub must be frontmost, coordinates are device points):
+
+```sh
+swiftc -O tools/simkey.swift -o tools/simkey
+swiftc -O tools/simtouch.swift -o tools/simtouch
+UDID=<udid> X0=<mac x of device 0> Y0=<mac y of device 0> SC=<mac pt per device pt> \
+  tools/typeruns.sh out 30 5 <field x> <field y> <compare x> <compare y>
+```
+
+It types 20 random letters per run with a fixed delay per key, waits 3 s, screenshots, presses Compare and
+screenshots again.
