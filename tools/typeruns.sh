@@ -8,3 +8,20 @@ mkdir -p $OUT
 mac() { echo "$(( X0 + SC * $1 )) $(( Y0 + SC * $2 ))" }
 shot() { xcrun simctl io $UDID screenshot $DISP --type=png $OUT/$1.png >/dev/null 2>&1 }
 log() { echo "$(date +%H:%M:%S) $*" | tee -a $OUT/tap-log.txt }
+osascript -e 'tell application "DeviceHub" to activate'; sleep 1
+log "run start: $RUNS runs, 20 letters each, $IV ms per key"
+$T/simtouch tap ${=$(mac $FX $FY)}; sleep 1.5
+shot 00-focused
+for i in $(seq 1 $RUNS); do
+  n=$(printf %02d $i)
+  word=$(LC_ALL=C tr -dc a-z </dev/urandom | head -c 20)
+  log "run $n type \"$word\""
+  $T/simkey type "$word" $IV
+  sleep 3
+  shot $n-typed
+  $T/simtouch tap ${=$(mac $CX $CY)}
+  sleep 1.2
+  shot $n-compared
+  log "run $n compared"
+done
+log "run end"
