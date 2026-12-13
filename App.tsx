@@ -32,6 +32,11 @@ export default function App() {
     setCalls((n) => n + 1);
   };
 
+  const onWorklet = (received: string, written: string) => {
+    console.log(JSON.stringify({ mode, worklet: received, wrote: written }));
+    onChangeText(written);
+  };
+
   const compare = () => {
     const inField = text.get();
     const run = { n: runs.length + 1, inField, delivered: delivered.current };
