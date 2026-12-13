@@ -81,3 +81,7 @@ const styles = StyleSheet.create({
   status: { marginHorizontal: 16, marginTop: 12, gap: 4 },
   line: { fontSize: 16 },
   mono: { fontFamily: 'Menlo', fontSize: 14, color: '#333' },
+  list: { flex: 1, marginTop: 12, paddingHorizontal: 16 },
+  row: { fontSize: 15, paddingVertical: 4, color: '#1a7f37' },
+  bad: { color: '#c00', fontWeight: '600' },
+});
