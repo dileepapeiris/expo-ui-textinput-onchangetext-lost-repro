@@ -1,0 +1,14 @@
+19:41:52 1a2b3 type "1a2b3" at 60 ms per key
+19:41:57 1a2b3 compared
+19:42:02 x9y8z7w6 type "x9y8z7w6" at 60 ms per key
+19:42:07 x9y8z7w6 compared
+19:42:12 55512345678 type "55512345678" at 60 ms per key
+19:42:17 55512345678 compared
+19:43:19 5551234567 type "5551234567" at 60 ms per key
+19:43:24 5551234567 compared
+19:43:29 2125550199 type "2125550199" at 60 ms per key
+19:43:34 2125550199 compared
+19:42:23 abcdefghijklmno type "abcdefghijklmno" at 60 ms per key
+19:42:28 abcdefghijklmno compared
+19:42:33 a1b2c3d4e5f6g7h8 type "a1b2c3d4e5f6g7h8" at 60 ms per key
+19:42:39 a1b2c3d4e5f6g7h8 compared
