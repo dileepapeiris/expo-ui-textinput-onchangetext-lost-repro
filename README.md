@@ -187,6 +187,12 @@ At 5 ms per key the filter worklet can still miss an edit when two land in one f
 unchanged by the fix), so a few letters stay in the field that the worklet never saw. The JS event path has no such
 limit.
 
+![text, secure, filter, mask and maxLength after the change, iOS 27.1](media/review-1/ios27/overview.png)
+
+Media: [media/review-1/ios27](media/review-1/ios27), [media/review-1/ios26](media/review-1/ios26),
+[media/review-1/ios27-ios17-path](media/review-1/ios27-ios17-path) (screenshots, recordings, tap logs, console logs
+with every worklet call, device log line proving the iOS 17 path).
+
 
 ## Workaround
 
