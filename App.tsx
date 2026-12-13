@@ -112,7 +112,7 @@ export default function App() {
       <ScrollView style={styles.list}>
         {runs.map((r) => (
           <Text key={r.n} style={[styles.row, r.inField !== r.delivered && styles.bad]}>
-            #{r.n} {r.inField === r.delivered ? 'same' : 'DIFFERENT'}: field {r.inField.length}, onChangeText {r.delivered.length}
+            #{r.n} {r.inField === r.delivered ? 'same' : 'DIFFERENT'}: field "{r.inField}" ({r.inField.length}), onTextChange {r.delivered.length}
             {r.inField !== r.delivered ? ` · missing "${r.inField.slice(r.delivered.length)}"` : ''}
           </Text>
         ))}
