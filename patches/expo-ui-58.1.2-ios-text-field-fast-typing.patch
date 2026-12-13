@@ -1,0 +1,97 @@
+--- a/ios/TextFieldView.swift
++++ b/ios/TextFieldView.swift
+@@ -22,6 +22,7 @@
+ class TextFieldManager: ObservableObject {
+   @Published var text: String
+   @Published var isFocused: Bool
++  var lastTypedText: String?
+ 
+   init(initialText: String = "") {
+     self.text = initialText
+@@ -145,9 +146,6 @@
+   @FocusState.Binding var isFocused: Bool
+   let promptText: Text?
+ 
+-  // True only while the current `state.value` change came from the user typing.
+-  @State private var userMutatingState = false
+-
+   private var swiftUIAxis: Axis {
+     props.axis == .vertical ? .vertical : .horizontal
+   }
+@@ -158,8 +156,11 @@
+       set: { newValue in
+         let current = (state.value as? String) ?? ""
+         guard newValue != current else { return }
+-        userMutatingState = true
+-        state.value = newValue
++        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
++        state.value = text
++        guard text != current else { return }
++        props.onTextChange(["value": text])
++        props.onTextChangeSync?.invoke(arguments: [text])
+       }
+     )
+   }
+@@ -191,16 +192,6 @@
+           isFocused = true
+         }
+       }
+-      .onChange(of: state.value as? String) { newValue in
+-        guard userMutatingState else { return }
+-        if let max = props.maxLength, let str = newValue, str.utf16.count > max {
+-          state.value = str.prefix(utf16Count: max)
+-          return
+-        }
+-        userMutatingState = false
+-        props.onTextChange(["value": newValue])
+-        props.onTextChangeSync?.invoke(arguments: [newValue])
+-      }
+       .onChange(of: textManager.isFocused) { newValue in
+         isFocused = newValue
+       }
+@@ -222,8 +213,6 @@
+   let promptText: Text?
+ 
+   @State private var localSelection: SwiftUI.TextSelection?
+-  // See `StatefulTextField.userMutatingState`.
+-  @State private var userMutatingState = false
+ 
+   private var swiftUIAxis: Axis {
+     props.axis == .vertical ? .vertical : .horizontal
+@@ -235,8 +224,12 @@
+       set: { newValue in
+         let current = (state.value as? String) ?? ""
+         guard newValue != current else { return }
+-        userMutatingState = true
+-        state.value = newValue
++        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
++        state.value = text
++        guard text != current else { return }
++        textManager.lastTypedText = text
++        props.onTextChange(["value": text])
++        props.onTextChangeSync?.invoke(arguments: [text])
+       }
+     )
+   }
+@@ -294,18 +287,9 @@
+       props.onSelectionChange(["start": start, "end": end])
+     }
+     .onChange(of: state.value as? String) { newValue in
+-      guard userMutatingState else {
+-        // The text was replaced from JS; drop the selection so indices built for the old string are never validated against the new one.
+-        localSelection = nil
+-        return
+-      }
+-      if let max = props.maxLength, let str = newValue, str.utf16.count > max {
+-        state.value = str.prefix(utf16Count: max)
+-        return
+-      }
+-      userMutatingState = false
+-      props.onTextChange(["value": newValue])
+-      props.onTextChangeSync?.invoke(arguments: [newValue])
++      guard newValue != textManager.lastTypedText else { return }
++      // The text was replaced from JS; drop the selection so indices built for the old string are never validated against the new one.
++      localSelection = nil
+     }
+     .onChange(of: textManager.isFocused) { newValue in
+       isFocused = newValue
