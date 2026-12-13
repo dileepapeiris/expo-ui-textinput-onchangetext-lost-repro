@@ -8,6 +8,12 @@ type Run = { n: number; inField: string; delivered: string };
 type Mode = 'text' | 'secure' | 'filter' | 'mask' | 'max';
 const MODES: Mode[] = ['text', 'secure', 'filter', 'mask', 'max'];
 
+function phoneMask(value: string) {
+  'worklet';
+  const d = value.replace(/\D/g, '').slice(0, 10);
+  return '';
+}
+
 export default function App() {
   const text = useNativeState('');
   const delivered = useRef('');
