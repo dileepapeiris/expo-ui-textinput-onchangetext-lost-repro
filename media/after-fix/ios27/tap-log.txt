@@ -1,95 +1,95 @@
 # Fixed build (patched TextFieldView.swift), iPhone Duo iOS 27.1 — 30 runs at 5 ms per key, then 15 runs at 2 ms
-13:04:37 run start: 30 runs, 20 letters each, 5 ms per key
-13:04:39 run 01 type "jswvagxraxjberiuzchs"
-13:04:45 run 01 compared
-13:04:45 run 02 type "qwepzrxbyytgvzgnwihk"
-13:04:50 run 02 compared
-13:04:50 run 03 type "ezpwgfylspxksnrszgbt"
-13:04:55 run 03 compared
-13:04:55 run 04 type "okwtwlgjizpfnswjbrnq"
-13:05:01 run 04 compared
-13:05:01 run 05 type "nobvvlddreprerdlciyh"
-13:05:06 run 05 compared
-13:05:06 run 06 type "woybuggkfoxazeilexoi"
-13:05:12 run 06 compared
-13:05:12 run 07 type "qcvibjtpqwnijilgvzjc"
-13:05:17 run 07 compared
-13:05:17 run 08 type "mqdywcdmnrbqeqauzdly"
-13:05:23 run 08 compared
-13:05:23 run 09 type "zezuvhqcpzzcueswtuet"
-13:05:28 run 09 compared
-13:05:28 run 10 type "rqstxsyxfgacpxaiifhn"
-13:05:34 run 10 compared
-13:05:34 run 11 type "bflnoyubzypduinsycmt"
-13:05:39 run 11 compared
-13:05:39 run 12 type "zbassjelaubpwtbyihvn"
-13:05:45 run 12 compared
-13:05:45 run 13 type "oadadoajylmoqgltbvxg"
-13:05:50 run 13 compared
-13:05:50 run 14 type "dwnfjkesksblocimilja"
-13:05:56 run 14 compared
-13:05:56 run 15 type "asnqitkesbfplnvrmivf"
-13:06:01 run 15 compared
-13:06:01 run 16 type "iohtupardjkxdnljbfmf"
-13:06:07 run 16 compared
-13:06:07 run 17 type "perbnigdvrtzyhivrwqi"
-13:06:12 run 17 compared
-13:06:12 run 18 type "leidwdcnacjxlzargslt"
-13:06:18 run 18 compared
-13:06:18 run 19 type "xefmajxmanvxbibyvdnl"
-13:06:23 run 19 compared
-13:06:23 run 20 type "egehdruqopbdbvhvnmoi"
-13:06:28 run 20 compared
-13:06:28 run 21 type "jxwgcyrtdumacfivbibq"
-13:06:34 run 21 compared
-13:06:34 run 22 type "jrqaqnuodkhydkwphutd"
-13:06:39 run 22 compared
-13:06:39 run 23 type "atcalrhvlwyyubbisdyz"
-13:06:45 run 23 compared
-13:06:45 run 24 type "nnmkysbknscvyqtlfvjf"
-13:06:50 run 24 compared
-13:06:50 run 25 type "heaodhmycankunourgso"
-13:06:56 run 25 compared
-13:06:56 run 26 type "rimpznewplorucclqhma"
-13:07:01 run 26 compared
-13:07:01 run 27 type "oygefvhlhxfgdwgaaplr"
-13:07:07 run 27 compared
-13:07:07 run 28 type "wtxkqayqwuwewhjetntp"
-13:07:12 run 28 compared
-13:07:12 run 29 type "gvoskwydfdgwoskmccnl"
-13:07:18 run 29 compared
-13:07:18 run 30 type "vabmitroiorjczbsmodc"
-13:07:23 run 30 compared
-13:07:23 run end
-13:07:24 run start: 15 runs, 20 letters each, 2 ms per key
-13:07:26 run 01 type "mhfszlxvtvzdjyxsdswg"
-13:07:32 run 01 compared
-13:07:32 run 02 type "ryedmqjfgvtyxsfiycbg"
-13:07:37 run 02 compared
-13:07:37 run 03 type "hmsqrqvcvlwhjknnufvj"
-13:07:43 run 03 compared
-13:07:43 run 04 type "rlzinbaosratewldeqyc"
-13:07:48 run 04 compared
-13:07:48 run 05 type "cnnqcxtxugcyhcshsaig"
-13:07:53 run 05 compared
-13:07:53 run 06 type "rgyytukrlftzwvenatjy"
-13:07:59 run 06 compared
-13:07:59 run 07 type "fedrjxdfnudbeihvymrw"
-13:08:04 run 07 compared
-13:08:04 run 08 type "agmxrmufykvkfetgcjzm"
-13:08:09 run 08 compared
-13:08:10 run 09 type "whoczqfuvnpgupadapqy"
-13:08:15 run 09 compared
-13:08:15 run 10 type "xeqdczoluqvxwjoemvze"
-13:08:20 run 10 compared
-13:08:20 run 11 type "qkxjouzkfkxspehuauki"
-13:08:26 run 11 compared
-13:08:26 run 12 type "tovtwnvqckkqyyiuqcec"
-13:08:31 run 12 compared
-13:08:31 run 13 type "cipknmqgyavbzvwkzcik"
-13:08:36 run 13 compared
-13:08:36 run 14 type "rztkwrlzdfzaxziwapiq"
-13:08:42 run 14 compared
-13:08:42 run 15 type "bnldiipaskeyesrexjvs"
-13:08:47 run 15 compared
-13:08:47 run end
+13:33:25 run start: 30 runs, 20 letters each, 5 ms per key
+13:33:27 run 01 type "yryvjurdryniixhibzyu"
+13:33:33 run 01 compared
+13:33:33 run 02 type "nhwrjshvkksvxjdiaycn"
+13:33:38 run 02 compared
+13:33:38 run 03 type "dtsjhnlenwsndlnzlipf"
+13:33:44 run 03 compared
+13:33:44 run 04 type "drlmryvzpmiuxhhghulw"
+13:33:49 run 04 compared
+13:33:49 run 05 type "ilenykmvteuekqbmtooc"
+13:33:54 run 05 compared
+13:33:54 run 06 type "xzewtktubhuuhatueswh"
+13:34:00 run 06 compared
+13:34:00 run 07 type "ifhwuuqegdyonrvfcrin"
+13:34:05 run 07 compared
+13:34:05 run 08 type "cymreaensxndchdfcfwg"
+13:34:11 run 08 compared
+13:34:11 run 09 type "oiurlyohpdzlesdhbizy"
+13:34:16 run 09 compared
+13:34:16 run 10 type "jpdzszwehxhdtqtqgdjy"
+13:34:22 run 10 compared
+13:34:22 run 11 type "acwjrxzudfnilovtmyez"
+13:34:27 run 11 compared
+13:34:27 run 12 type "sxikzkiysupdeueggleu"
+13:34:33 run 12 compared
+13:34:33 run 13 type "qioftgrxyhiznjxrtgtd"
+13:34:38 run 13 compared
+13:34:38 run 14 type "tcsugabkqxzsfgqqnarc"
+13:34:44 run 14 compared
+13:34:44 run 15 type "hglwrysalwbbazcnhqtf"
+13:34:49 run 15 compared
+13:34:49 run 16 type "iksgvdhviycaturhobsi"
+13:34:55 run 16 compared
+13:34:55 run 17 type "iimumbrrlfjwvkgfzxqv"
+13:35:00 run 17 compared
+13:35:00 run 18 type "glsbddlsciklnnwbdybf"
+13:35:06 run 18 compared
+13:35:06 run 19 type "vslgvkrffuwmyaytgpby"
+13:35:11 run 19 compared
+13:35:11 run 20 type "ttxqsbkonumclstodsvj"
+13:35:17 run 20 compared
+13:35:17 run 21 type "datjrvotlkittrmpwnee"
+13:35:22 run 21 compared
+13:35:22 run 22 type "wxojumudxcewxqsajmrh"
+13:35:28 run 22 compared
+13:35:28 run 23 type "alkrvxgekhkndanvwfdy"
+13:35:33 run 23 compared
+13:35:33 run 24 type "ewqyauzwzlyqleqvjzhb"
+13:35:39 run 24 compared
+13:35:39 run 25 type "zjxcsgmcqqbxaplhyzme"
+13:35:44 run 25 compared
+13:35:44 run 26 type "zjuoaaxerlozfzgkgolx"
+13:35:49 run 26 compared
+13:35:50 run 27 type "xryaufkelvhlqulxyikd"
+13:35:55 run 27 compared
+13:35:55 run 28 type "xzwgxdsapztfdobjojnj"
+13:36:00 run 28 compared
+13:36:01 run 29 type "twtyipbdnhmwgpkkstjo"
+13:36:06 run 29 compared
+13:36:06 run 30 type "cateasrgpwbkzzalwgic"
+13:36:11 run 30 compared
+13:36:11 run end
+13:36:13 run start: 15 runs, 20 letters each, 2 ms per key
+13:36:15 run 01 type "llnckvloaqhfseqibgac"
+13:36:20 run 01 compared
+13:36:20 run 02 type "fsddtpktaljloyvcwtou"
+13:36:26 run 02 compared
+13:36:26 run 03 type "jajjduwqkmtyyrqvazua"
+13:36:31 run 03 compared
+13:36:31 run 04 type "avadsyjvyazgwoqckwbb"
+13:36:36 run 04 compared
+13:36:36 run 05 type "uuayocnjgemetuqxotty"
+13:36:42 run 05 compared
+13:36:42 run 06 type "sljcqhstmggogxigskyz"
+13:36:47 run 06 compared
+13:36:47 run 07 type "gjtqkshbkdlcazsfubri"
+13:36:53 run 07 compared
+13:36:53 run 08 type "lbnxmidwrzgrxvrwawzt"
+13:36:58 run 08 compared
+13:36:58 run 09 type "gcynyuihwtwgxxikdgwv"
+13:37:03 run 09 compared
+13:37:03 run 10 type "dnhnqymkjmiicurffhpf"
+13:37:09 run 10 compared
+13:37:09 run 11 type "uymnaxdnovlqzghinhur"
+13:37:14 run 11 compared
+13:37:14 run 12 type "hvdlekvarubqwiphklxt"
+13:37:20 run 12 compared
+13:37:20 run 13 type "gvdaqiiueersypfiylsa"
+13:37:25 run 13 compared
+13:37:25 run 14 type "ucikplbsrvujazfuopyj"
+13:37:30 run 14 compared
+13:37:30 run 15 type "xqzwftqjvxugwlbohhvi"
+13:37:36 run 15 compared
+13:37:36 run end
