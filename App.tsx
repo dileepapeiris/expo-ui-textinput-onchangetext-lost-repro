@@ -19,7 +19,9 @@ function phoneMask(value: string) {
 
 export default function App() {
   const text = useNativeState('');
+  const swiftText = text as unknown as ComponentProps<typeof TextField>['text'];
   const delivered = useRef('');
+  const [mode, setMode] = useState<Mode>('text');
   const [last, setLast] = useState('');
   const [calls, setCalls] = useState(0);
   const [runs, setRuns] = useState<Run[]>([]);
