@@ -86,13 +86,9 @@ export default function App() {
       <Host key={mode} style={styles.host}>
         <FieldGroup>
           <FieldGroup.Section>
-            <TextInput
-              value={text}
-              placeholder="Type here"
-              autoCapitalize="none"
-              autoCorrect={false}
-              onChangeText={onChangeText}
-            />
+            {mode === 'text' && (
+              <TextInput value={text} placeholder="Type here" autoCapitalize="none" autoCorrect={false} onChangeText={onChangeText} />
+            )}
             <Button label="Compare" onPress={compare} />
             <Button label="Clear" onPress={clear} />
           </FieldGroup.Section>
