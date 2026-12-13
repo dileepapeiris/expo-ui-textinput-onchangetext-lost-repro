@@ -19,3 +19,7 @@ export default function App() {
 
   const compare = () => {
     const inField = text.get();
+    const run = { n: runs.length + 1, inField, delivered: delivered.current };
+    setRuns([run, ...runs]);
+    console.log(JSON.stringify(run));
+  };
