@@ -61,3 +61,6 @@ export default function App() {
           runs {runs.length} · mismatches {mismatches}
         </Text>
       </View>
+      <ScrollView style={styles.list}>
+        {runs.map((r) => (
+          <Text key={r.n} style={[styles.row, r.inField !== r.delivered && styles.bad]}>
