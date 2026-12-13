@@ -10,3 +10,9 @@ export default function App() {
   const [last, setLast] = useState('');
   const [calls, setCalls] = useState(0);
   const [runs, setRuns] = useState<Run[]>([]);
+
+  const onChangeText = (value: string) => {
+    delivered.current = value;
+    setLast(value);
+    setCalls((n) => n + 1);
+  };
