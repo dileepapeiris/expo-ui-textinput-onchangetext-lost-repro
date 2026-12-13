@@ -159,6 +159,22 @@ After-fix media: [media/after-fix/ios27](media/after-fix/ios27) (recording, run 
 [media/after-fix/ios26](media/after-fix/ios26) (recording, run 32 before/after, tap log),
 [media/after-fix/maxlength](media/after-fix/maxlength).
 
+### After the review change
+
+The app now has five modes: `text` (the universal `TextInput`), `secure` (`SecureField`), `filter` (a `'worklet'`
+`onTextChange` that keeps digits only), `mask` (a `'worklet'` phone mask) and `max` (`maxLength={10}`).
+`react-native-worklets` is installed for the worklet modes. `tools/batch.sh` runs all of it; `tools/cases.sh` types
+one text at normal speed.
+
+| Field | Device | Runs (5 ms, then 2 ms per key) | Runs with letters missing |
+| --- | --- | ---: | ---: |
+| `TextField`, iOS 18+ selectable path | iPhone Duo, iOS 27.1 | 45 | 0 |
+| `SecureField` | iPhone Duo, iOS 27.1 | 45 | 0 |
+| `TextField`, iOS 18+ selectable path | iPhone 17 Pro, iOS 26.5 | 45 | 0 |
+| `SecureField` | iPhone 17 Pro, iOS 26.5 | 45 | 0 |
+| `TextField`, iOS 17 path (`#available` forced to the `else` branch) | iPhone Duo, iOS 27.1 | 45 | 0 |
+
+
 ## Workaround
 
 Read the field with `useNativeState().get()` when the value is needed (on submit, in the request) instead of the
