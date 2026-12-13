@@ -52,3 +52,8 @@ export default function App() {
           </FieldGroup.Section>
         </FieldGroup>
       </Host>
+      <View style={styles.status}>
+        <Text style={styles.line}>
+          onChangeText: {calls} calls · last {last.length} chars
+        </Text>
+        <Text style={styles.mono}>{last || '(nothing yet)'}</Text>
