@@ -89,6 +89,9 @@ export default function App() {
             {mode === 'text' && (
               <TextInput value={text} placeholder="Type here" autoCapitalize="none" autoCorrect={false} onChangeText={onChangeText} />
             )}
+            {mode === 'secure' && <SecureField text={swiftText} placeholder="Password" onTextChange={onChangeText} />}
+            {mode === 'filter' && <TextField text={swiftText} placeholder="Digits only (worklet)" onTextChange={filter} />}
+            {mode === 'mask' && <TextField text={swiftText} placeholder="Phone mask (worklet)" onTextChange={mask} />}
             <Button label="Compare" onPress={compare} />
             <Button label="Clear" onPress={clear} />
           </FieldGroup.Section>
