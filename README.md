@@ -128,6 +128,11 @@ flag that `onChange` reset once per frame. `lastTypedText` replaces the flag: `o
 typed text at `maxLength` and to reset the selection when JS replaces the text) and never resets it, so two edits in
 one frame no longer lose the second one. `SecureField` gets the same change.
 
+After the first review the worklet callback (`onTextChangeSync`, used when `onTextChange` is a `'worklet'`) went back
+to `onChange`, run only for the last typed text and after the `maxLength` cut. A worklet that writes a different text
+back (a digit filter, a phone mask) needs the field to render the typed text first, otherwise the field keeps showing
+what was typed while the state holds the filtered text. The JS event stays in the setter.
+
 ### Trying the patch
 
 ```sh
