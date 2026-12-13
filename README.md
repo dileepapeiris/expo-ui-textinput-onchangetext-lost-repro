@@ -50,3 +50,28 @@ screenshots again.
 
 The app is [App.tsx](App.tsx). `TextInput` gets `value={useNativeState('')}`, `autoCapitalize="none"`,
 `autoCorrect={false}` and `onChangeText`, inside `FieldGroup.Section` in a `Host`, like the reporter's example.
+
+## Results
+
+20 random letters per run, hardware keyboard, Compare 3 s after the last key.
+
+| Device | Delay per key | Runs | Runs with letters missing |
+| --- | --- | ---: | ---: |
+| iPhone Duo, iOS 27.1 | 40 ms | 17 | 0 |
+| iPhone Duo, iOS 27.1 | 30–200 ms random | 15 | 0 |
+| iPhone Duo, iOS 27.1 | 15 ms | 15 | 0 |
+| iPhone Duo, iOS 27.1 | 5 ms | 45 | 16 |
+| iPhone Duo, iOS 27.1 | 2 ms | 11 | 0 |
+| iPhone 17 Pro, iOS 26.5 | 40 ms | 17 | 0 |
+| iPhone 17 Pro, iOS 26.5 | 15 ms | 15 | 0 |
+| iPhone 17 Pro, iOS 26.5 | 5 ms | 45 | 0 |
+| iPhone 17 Pro, iOS 26.5 | 2 ms | 15 | 5 |
+| iPhone 17 Pro, iOS 26.5, Expo Go 58.0.9 | 40 ms | 15 | 0 |
+
+- In every failing run the field had the letters and `onChangeText` lacked the last 1 to 3 of them, for example
+  run 1 on iOS 27.1: field 20, `onChangeText` 17, missing `gqp`; run 5: field 100, `onChangeText` 99, missing `h`.
+- The missing letters never arrive: the `typed` screenshot is taken 3 s after the last key and already shows the
+  short value, and it is unchanged when Compare is pressed. The next run's keys deliver the whole text again.
+- When keys come fast, `onChangeText` is called fewer times than letters typed (67 calls for 100 letters on iOS 27.1
+  at 5 ms per key, 464 calls for 640 letters on iOS 26.5 at 2 ms), so SwiftUI is coalescing changes.
+- At the speed a hand types (40 ms and slower) no run failed here. The reporter saw it at typing speed on iOS 27.2.
