@@ -1,5 +1,5 @@
---- a/ios/TextFieldView.swift
-+++ b/ios/TextFieldView.swift
+--- a/node_modules/@expo/ui/ios/TextFieldView.swift
++++ b/node_modules/@expo/ui/ios/TextFieldView.swift
 @@ -22,6 +22,7 @@
  class TextFieldManager: ObservableObject {
    @Published var text: String
@@ -18,7 +18,7 @@
    private var swiftUIAxis: Axis {
      props.axis == .vertical ? .vertical : .horizontal
    }
-@@ -158,8 +156,12 @@
+@@ -158,8 +156,11 @@
        set: { newValue in
          let current = (state.value as? String) ?? ""
          guard newValue != current else { return }
@@ -28,30 +28,31 @@
 +        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
 +        guard text != current else { return }
 +        props.onTextChange(["value": text])
-+        props.onTextChangeSync?.invoke(arguments: [text])
        }
      )
    }
-@@ -192,14 +194,10 @@
+@@ -192,14 +193,14 @@
          }
        }
        .onChange(of: state.value as? String) { newValue in
 -        guard userMutatingState else { return }
 -        if let max = props.maxLength, let str = newValue, str.utf16.count > max {
 -          state.value = str.prefix(utf16Count: max)
--          return
--        }
++        guard let str = newValue, str == textManager.lastTypedText else { return }
++        if let max = props.maxLength, str.utf16.count > max {
++          let cut = str.prefix(utf16Count: max)
++          textManager.lastTypedText = cut
++          state.value = cut
+           return
+         }
 -        userMutatingState = false
 -        props.onTextChange(["value": newValue])
 -        props.onTextChangeSync?.invoke(arguments: [newValue])
-+        guard newValue == textManager.lastTypedText, let max = props.maxLength, let str = newValue, str.utf16.count > max else { return }
-+        let cut = str.prefix(utf16Count: max)
-+        textManager.lastTypedText = cut
-+        state.value = cut
++        props.onTextChangeSync?.invoke(arguments: [str])
        }
        .onChange(of: textManager.isFocused) { newValue in
          isFocused = newValue
-@@ -222,8 +220,6 @@
+@@ -222,8 +223,6 @@
    let promptText: Text?
  
    @State private var localSelection: SwiftUI.TextSelection?
@@ -60,7 +61,7 @@
  
    private var swiftUIAxis: Axis {
      props.axis == .vertical ? .vertical : .horizontal
-@@ -235,8 +231,12 @@
+@@ -235,8 +234,11 @@
        set: { newValue in
          let current = (state.value as? String) ?? ""
          guard newValue != current else { return }
@@ -70,30 +71,76 @@
 +        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
 +        guard text != current else { return }
 +        props.onTextChange(["value": text])
-+        props.onTextChangeSync?.invoke(arguments: [text])
        }
      )
    }
-@@ -294,18 +294,16 @@
+@@ -294,18 +296,18 @@
        props.onSelectionChange(["start": start, "end": end])
      }
      .onChange(of: state.value as? String) { newValue in
 -      guard userMutatingState else {
-+      guard newValue == textManager.lastTypedText else {
++      guard let str = newValue, str == textManager.lastTypedText else {
          // The text was replaced from JS; drop the selection so indices built for the old string are never validated against the new one.
          localSelection = nil
          return
        }
-       if let max = props.maxLength, let str = newValue, str.utf16.count > max {
+-      if let max = props.maxLength, let str = newValue, str.utf16.count > max {
 -        state.value = str.prefix(utf16Count: max)
--        return
++      if let max = props.maxLength, str.utf16.count > max {
 +        let cut = str.prefix(utf16Count: max)
 +        textManager.lastTypedText = cut
 +        state.value = cut
+         return
        }
 -      userMutatingState = false
 -      props.onTextChange(["value": newValue])
 -      props.onTextChangeSync?.invoke(arguments: [newValue])
++      props.onTextChangeSync?.invoke(arguments: [str])
      }
      .onChange(of: textManager.isFocused) { newValue in
        isFocused = newValue
+--- a/node_modules/@expo/ui/ios/SecureFieldView.swift
++++ b/node_modules/@expo/ui/ios/SecureFieldView.swift
+@@ -74,17 +74,17 @@
+   @FocusState.Binding var isFocused: Bool
+   let promptText: Text?
+ 
+-  // See `StatefulTextField.userMutatingState` in TextFieldView.swift.
+-  @State private var userMutatingState = false
+-
+   private var textBinding: Binding<String> {
+     Binding(
+       get: { (state.value as? String) ?? "" },
+       set: { newValue in
+         let current = (state.value as? String) ?? ""
+         guard newValue != current else { return }
+-        userMutatingState = true
++        textManager.lastTypedText = newValue
+         state.value = newValue
++        let text = props.maxLength.map { newValue.prefix(utf16Count: $0) } ?? newValue
++        guard text != current else { return }
++        props.onTextChange(["value": text])
+       }
+     )
+   }
+@@ -102,14 +102,14 @@
+         }
+       }
+       .onChange(of: state.value as? String) { newValue in
+-        guard userMutatingState else { return }
+-        if let max = props.maxLength, let str = newValue, str.utf16.count > max {
+-          state.value = str.prefix(utf16Count: max)
++        guard let str = newValue, str == textManager.lastTypedText else { return }
++        if let max = props.maxLength, str.utf16.count > max {
++          let cut = str.prefix(utf16Count: max)
++          textManager.lastTypedText = cut
++          state.value = cut
+           return
+         }
+-        userMutatingState = false
+-        props.onTextChange(["value": newValue])
+-        props.onTextChangeSync?.invoke(arguments: [newValue])
++        props.onTextChangeSync?.invoke(arguments: [str])
+       }
+       .onChange(of: textManager.isFocused) { newValue in
+         isFocused = newValue
