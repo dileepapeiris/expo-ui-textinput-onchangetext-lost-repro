@@ -23,3 +23,10 @@ export default function App() {
     setRuns([run, ...runs]);
     console.log(JSON.stringify(run));
   };
+
+  const clear = () => {
+    text.set('');
+    delivered.current = '';
+    setLast('');
+    setCalls(0);
+  };
