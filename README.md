@@ -94,3 +94,22 @@ iOS 26.5, iPhone 17 Pro (`media/ios26/`)
 - Screenshots for runs 30, 32, 38 and 45, [tap-log.txt](media/ios26/tap-log.txt).
 
 ![run 5 on iOS 27.1](media/ios27/run-05-typed-vs-compared.png)
+
+## Likely cause
+
+Matches the reporter's reading of `@expo/ui/ios/TextFieldView.swift`. `StatefulSelectableTextField` (iOS 18+) and
+`StatefulTextField` set `userMutatingState = true` in the text binding's setter and reset it to `false` in the first
+`onChange(of: state.value)` that passes the guard, right before calling `onTextChange`. When SwiftUI runs the setter
+twice before it delivers the first `onChange`, the second `onChange` finds the flag `false` and returns, so the
+newest value is never sent. The device log shows SwiftUI complaining about exactly this during a failing run:
+
+```
+[com.apple.SwiftUI:Invalid Configuration] onChange(of: Optional<String>) action tried to update multiple times per frame.
+```
+
+The field itself and the `ObservableState` keep the right text, which is why `text.get()` is correct.
+
+## Workaround
+
+Read the field with `useNativeState().get()` when the value is needed (on submit, in the request) instead of the
+last value `onChangeText` delivered.
