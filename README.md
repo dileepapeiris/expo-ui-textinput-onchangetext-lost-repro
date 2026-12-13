@@ -193,7 +193,6 @@ Media: [media/review-1/ios27](media/review-1/ios27), [media/review-1/ios26](medi
 [media/review-1/ios27-ios17-path](media/review-1/ios27-ios17-path) (screenshots, recordings, tap logs, console logs
 with every worklet call, device log line proving the iOS 17 path).
 
-
 ## Workaround
 
 Read the field with `useNativeState().get()` when the value is needed (on submit, in the request) instead of the
