@@ -5,6 +5,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { scheduleOnRN } from 'react-native-worklets';
 
 type Run = { n: number; inField: string; delivered: string };
+type Mode = 'text' | 'secure' | 'filter' | 'mask' | 'max';
+const MODES: Mode[] = ['text', 'secure', 'filter', 'mask', 'max'];
 
 export default function App() {
   const text = useNativeState('');
