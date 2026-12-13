@@ -78,3 +78,6 @@ const styles = StyleSheet.create({
   host: { height: 250 },
   title: { fontSize: 20, fontWeight: '600', marginTop: 12, marginHorizontal: 16 },
   hint: { color: '#555', marginHorizontal: 16, marginBottom: 8 },
+  status: { marginHorizontal: 16, marginTop: 12, gap: 4 },
+  line: { fontSize: 16 },
+  mono: { fontFamily: 'Menlo', fontSize: 14, color: '#333' },
