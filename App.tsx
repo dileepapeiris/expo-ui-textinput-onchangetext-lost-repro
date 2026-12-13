@@ -16,3 +16,6 @@ export default function App() {
     setLast(value);
     setCalls((n) => n + 1);
   };
+
+  const compare = () => {
+    const inField = text.get();
