@@ -37,6 +37,13 @@ export default function App() {
     onChangeText(written);
   };
 
+  const filter = (value: string) => {
+    'worklet';
+    const digits = value.replace(/\D/g, '');
+    if (digits !== value) text.set(digits);
+    scheduleOnRN(onWorklet, value, digits);
+  };
+
   const compare = () => {
     const inField = text.get();
     const run = { n: runs.length + 1, inField, delivered: delivered.current };
