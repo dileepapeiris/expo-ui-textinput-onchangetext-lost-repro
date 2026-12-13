@@ -37,3 +37,6 @@ export default function App() {
     <View style={styles.root}>
       <Text style={styles.title}>expo/expo#55435</Text>
       <Text style={styles.hint}>Type fast, wait, then press Compare.</Text>
+      <Host style={styles.host}>
+        <FieldGroup>
+          <FieldGroup.Section>
