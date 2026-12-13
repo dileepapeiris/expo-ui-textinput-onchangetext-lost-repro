@@ -66,6 +66,11 @@ export default function App() {
     setRuns([]);
   };
 
+  const pick = (next: Mode) => {
+    clear();
+    setMode(next);
+  };
+
   const mismatches = runs.filter((r) => r.inField !== r.delivered).length;
 
   return (
