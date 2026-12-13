@@ -115,6 +115,44 @@ newest value is never sent. The device log shows SwiftUI complaining about exact
 
 The field itself and the `ObservableState` keep the right text, which is why `text.get()` is correct.
 
+## Fix
+
+Fix PR: [expo/expo#55439](https://github.com/expo/expo/pull/55439) (branch `fix/expo-ui-ios-text-field-fast-typing` on [dileepapeiris/expo](https://github.com/dileepapeiris/expo)).
+The same change for `@expo/ui` 58.1.2 is in
+[patches/expo-ui-58.1.2-ios-text-field-fast-typing.patch](patches/expo-ui-58.1.2-ios-text-field-fast-typing.patch), the
+upstream version in [patches/expo-ui-upstream-ios-text-field-fast-typing.patch](patches/expo-ui-upstream-ios-text-field-fast-typing.patch).
+
+The text binding's setter now reports the edit itself, as `SearchableModifier` already does, instead of setting a
+flag that `onChange` reset once per frame. `lastTypedText` replaces the flag: `onChange` compares against it (to cut
+typed text at `maxLength` and to reset the selection when JS replaces the text) and never resets it, so two edits in
+one frame no longer lose the second one. `SecureField` gets the same change.
+
+### Trying the patch
+
+```sh
+cd node_modules/@expo/ui && patch -p1 < ../../../patches/expo-ui-58.1.2-ios-text-field-fast-typing.patch && cd -
+npx expo run:ios
+```
+
+### Before and after
+
+Same script, same simulators, 30 runs at 5 ms per key then 15 runs at 2 ms.
+
+| Device | Runs | Before: runs with letters missing | After |
+| --- | ---: | ---: | ---: |
+| iPhone Duo, iOS 27.1 | 45 | 15 | 0 |
+| iPhone 17 Pro, iOS 26.5 | 45 | 5 | 0 |
+
+With the fix `onChangeText` is called once per letter even at 5 ms per key (899 calls for 899 letters). `maxLength={10}`
+still cuts 15 typed letters to 10 in the field and in `onChangeText`, and typing after **Clear** (a JS `text.set('')`)
+still works.
+
+![run 5 before and after](media/after-fix/ios27/before-vs-after-run-05.png)
+
+After-fix media: [media/after-fix/ios27](media/after-fix/ios27) (recording, run 5 GIF, screenshots, tap log),
+[media/after-fix/ios26](media/after-fix/ios26) (recording, run 32 before/after, tap log),
+[media/after-fix/maxlength](media/after-fix/maxlength).
+
 ## Workaround
 
 Read the field with `useNativeState().get()` when the value is needed (on submit, in the request) instead of the
