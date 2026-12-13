@@ -67,6 +67,7 @@ The app is [App.tsx](App.tsx). `TextInput` gets `value={useNativeState('')}`, `a
 | iPhone 17 Pro, iOS 26.5 | 5 ms | 45 | 0 |
 | iPhone 17 Pro, iOS 26.5 | 2 ms | 15 | 5 |
 | iPhone 17 Pro, iOS 26.5, Expo Go 58.0.9 | 40 ms | 15 | 0 |
+| iPhone Duo, iOS 27.1, Expo Go 58.0.9, reporter's app | 5 ms | 30 | 8 |
 
 - In every failing run the field had the letters and `onChangeText` lacked the last 1 to 3 of them, for example
   run 1 on iOS 27.1: field 20, `onChangeText` 17, missing `gqp`; run 5: field 100, `onChangeText` 99, missing `h`.
@@ -75,6 +76,8 @@ The app is [App.tsx](App.tsx). `TextInput` gets `value={useNativeState('')}`, `a
 - When keys come fast, `onChangeText` is called fewer times than letters typed (67 calls for 100 letters on iOS 27.1
   at 5 ms per key, 464 calls for 640 letters on iOS 26.5 at 2 ms), so SwiftUI is coalescing changes.
 - At the speed a hand types (40 ms and slower) no run failed here. The reporter saw it at typing speed on iOS 27.2.
+- The reporter's own app ([vianneymougang/expo-ui-textinput-lost-change](https://github.com/vianneymougang/expo-ui-textinput-lost-change))
+  fails the same way in Expo Go 58.0.9 on iOS 27.1: 8 of 30 runs, for example `DIFFERENT: field has 80, onChangeText gave 79`.
 
 ## Media
 
@@ -92,6 +95,9 @@ iOS 26.5, iPhone 17 Pro (`media/ios26/`)
 - [run-32-typed-vs-compared.png](media/ios26/run-32-typed-vs-compared.png)
 - [recording.mp4](media/ios26/recording.mp4): all 45 runs (4 min 13 s).
 - Screenshots for runs 30, 32, 38 and 45, [tap-log.txt](media/ios26/tap-log.txt).
+
+Reporter's app in Expo Go, iOS 27.1 (`media/reporter-app-expo-go/`): screenshots after Compare for runs 4, 15 and 30 and
+[tap-log.txt](media/reporter-app-expo-go/tap-log.txt) with every run's result.
 
 ![run 5 on iOS 27.1](media/ios27/run-05-typed-vs-compared.png)
 
