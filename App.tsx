@@ -40,3 +40,10 @@ export default function App() {
       <Host style={styles.host}>
         <FieldGroup>
           <FieldGroup.Section>
+            <TextInput
+              value={text}
+              placeholder="Type here"
+              autoCapitalize="none"
+              autoCorrect={false}
+              onChangeText={onChangeText}
+            />
