@@ -72,3 +72,7 @@ export default function App() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  root: { flex: 1, backgroundColor: '#fff', paddingTop: 64 },
+  host: { height: 250 },
