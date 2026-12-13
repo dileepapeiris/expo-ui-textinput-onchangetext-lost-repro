@@ -76,3 +76,5 @@ export default function App() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff', paddingTop: 64 },
   host: { height: 250 },
+  title: { fontSize: 20, fontWeight: '600', marginTop: 12, marginHorizontal: 16 },
+  hint: { color: '#555', marginHorizontal: 16, marginBottom: 8 },
