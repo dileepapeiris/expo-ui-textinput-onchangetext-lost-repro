@@ -102,7 +102,7 @@ export default function App() {
       </Host>
       <View style={styles.status}>
         <Text style={styles.line}>
-          onChangeText: {calls} calls · last {last.length} chars
+          onTextChange: {calls} calls · last {last.length} chars
         </Text>
         <Text style={styles.mono}>{last || '(nothing yet)'}</Text>
         <Text style={styles.line}>
@@ -125,7 +125,6 @@ const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff', paddingTop: 64 },
   host: { height: 250 },
   title: { fontSize: 20, fontWeight: '600', marginTop: 12, marginHorizontal: 16 },
-  hint: { color: '#555', marginHorizontal: 16, marginBottom: 8 },
   modes: { flexDirection: 'row', gap: 6, marginHorizontal: 16, marginTop: 6, marginBottom: 4 },
   mode: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, backgroundColor: '#eee' },
   modeOn: { backgroundColor: '#0a7' },
