@@ -32,3 +32,8 @@ export default function App() {
   };
 
   const mismatches = runs.filter((r) => r.inField !== r.delivered).length;
+
+  return (
+    <View style={styles.root}>
+      <Text style={styles.title}>expo/expo#55435</Text>
+      <Text style={styles.hint}>Type fast, wait, then press Compare.</Text>
