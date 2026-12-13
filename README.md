@@ -41,3 +41,12 @@ UDID=<udid> X0=<mac x of device 0> Y0=<mac y of device 0> SC=<mac pt per device 
 
 It types 20 random letters per run with a fixed delay per key, waits 3 s, screenshots, presses Compare and
 screenshots again.
+
+## What the screen shows
+
+- `onChangeText: N calls · last M chars`, followed by the last value `onChangeText` delivered.
+- `runs R · mismatches K`: Compare reads the field with `text.get()` and compares it with the last delivered value.
+- One row per run: `same` in green, or `DIFFERENT: field 100, onChangeText 99 · missing "h"` in red.
+
+The app is [App.tsx](App.tsx). `TextInput` gets `value={useNativeState('')}`, `autoCapitalize="none"`,
+`autoCorrect={false}` and `onChangeText`, inside `FieldGroup.Section` in a `Host`, like the reporter's example.
