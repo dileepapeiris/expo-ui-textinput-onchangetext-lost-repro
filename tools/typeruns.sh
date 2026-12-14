@@ -16,7 +16,7 @@ for i in $(seq 1 $RUNS); do
   n=$(printf %02d $i)
   word=$(LC_ALL=C tr -dc ${CHARS:-a-z} </dev/urandom | head -c 20)
   log "run $n type \"$word\""
-  $T/simkey type "$word" $IV
+  $T/guard.sh || exit 1; $T/simkey type "$word" $IV
   sleep 3
   shot $n-typed
   $T/simtouch tap ${=$(mac $CX $CY)}

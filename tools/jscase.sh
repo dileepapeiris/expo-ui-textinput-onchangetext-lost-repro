@@ -9,7 +9,7 @@ shot() { xcrun simctl io $UDID screenshot $DISP --type=png $OUT/$1.png >/dev/nul
 log() { echo "$(date +%H:%M:%S) $*" | tee -a $OUT/tap-log.txt }
 osascript -e 'tell application "DeviceHub" to activate'; sleep 0.5
 $T/simtouch tap ${=$(mac $FX $FY)}; sleep 1.5
-log "$LABEL type abc"; $T/simkey type abc 60; sleep 1.5; shot $LABEL-1-typed
+log "$LABEL type abc"; $T/guard.sh || exit 1; $T/simkey type abc 60; sleep 1.5; shot $LABEL-1-typed
 log "$LABEL JS set ''"; $T/simtouch tap ${=$(mac $SETE_X $SETE_Y)}; sleep 1.5; shot $LABEL-2-set-empty
 log "$LABEL JS set abc"; $T/simtouch tap ${=$(mac $SETABC_X $SETABC_Y)}; sleep 1.5; shot $LABEL-3-set-abc
 $T/simtouch tap ${=$(mac $CX $CY)}; sleep 1.2; shot $LABEL-4-compared

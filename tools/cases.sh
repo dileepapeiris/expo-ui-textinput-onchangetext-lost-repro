@@ -12,7 +12,7 @@ log() { echo "$(date +%H:%M:%S) $*" | tee -a $OUT/tap-log.txt }
 osascript -e 'tell application "DeviceHub" to activate'; sleep 1
 $T/simtouch tap ${=$(mac $FX $FY)}; sleep 1.5
 log "$LABEL type \"$TEXT\" at $IV ms per key"
-$T/simkey type "$TEXT" $IV
+$T/guard.sh || exit 1; $T/simkey type "$TEXT" $IV
 sleep 2
 shot $LABEL-typed
 $T/simtouch tap ${=$(mac $CX $CY)}
