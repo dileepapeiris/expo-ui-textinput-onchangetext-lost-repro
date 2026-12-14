@@ -82,6 +82,8 @@ export default function App() {
     setMode(next);
   };
 
+  const plain = [textInputAutocapitalization('never'), autocorrectionDisabled()];
+
   const mismatches = runs.filter((r) => r.inField !== r.delivered).length;
 
   return (
