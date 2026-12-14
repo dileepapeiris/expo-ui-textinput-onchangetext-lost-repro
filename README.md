@@ -133,6 +133,10 @@ to `onChange`, run only for the last typed text and after the `maxLength` cut. A
 back (a digit filter, a phone mask) needs the field to render the typed text first, otherwise the field keeps showing
 what was typed while the state holds the filtered text. The JS event stays in the setter.
 
+After the second review `lastTypedText` is cleared right before the worklet runs, so a later JS write that happens to
+equal the last typed text is not taken for typing: the worklet does not run for it and the selectable field still
+drops its selection.
+
 ### Trying the patch
 
 ```sh
