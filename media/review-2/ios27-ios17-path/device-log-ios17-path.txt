@@ -1,0 +1,9 @@
+2026-12-14 16:51:18.218 Df TextInputonChangeTextlostrepro[24588:2bcd31] (Foundation) REPRO55435 StatefulTextField (iOS 1
+2026-12-14 17:07:14.603 Df TextInputonChangeTextlostrepro[24588:2bcd31] (Foundation) REPRO55435 StatefulTextField (iOS 1
+2026-12-14 17:08:37.248 Df TextInputonChangeTextlostrepro[24588:2bcd31] (Foundation) REPRO55435 StatefulTextField (iOS 1
+2026-12-14 17:13:02.709 Df TextInputonChangeTextlostrepro[24588:2bcd31] (Foundation) REPRO55435 StatefulTextField (iOS 1
+2026-12-14 17:13:23.118 Df TextInputonChangeTextlostrepro[24588:2bcd31] (Foundation) REPRO55435 StatefulTextField (iOS 1
+2026-12-14 17:13:33.632 Df TextInputonChangeTextlostrepro[24588:2bcd31] (Foundation) REPRO55435 StatefulTextField (iOS 1
+2026-12-14 17:13:58.243 Df TextInputonChangeTextlostrepro[24588:2bcd31] (Foundation) REPRO55435 StatefulTextField (iOS 1
+2026-12-14 17:15:14.054 Df log[38544:0] [com.apple.log:] log run noninteractively, parent: 1840 (launchd_sim), args: 'lo
+2026-12-14 17:15:43.719 Df log[38732:0] [com.apple.log:] log run noninteractively, parent: 1840 (launchd_sim), args: 'lo
