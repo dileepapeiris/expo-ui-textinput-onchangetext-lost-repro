@@ -1,0 +1,17 @@
+{"mode":"jsw","worklet":"a","wrote":"a"}
+{"mode":"jsw","worklet":"ab","wrote":"ab"}
+{"mode":"jsw","worklet":"abc","wrote":"abc"}
+{"mode":"jsw","jsWrite":""}
+{"mode":"jsw","jsWrite":"abc"}
+{"mode":"jsw","n":1,"inField":"abc","delivered":"abc"}
+{"mode":"jsw","worklet":"a","wrote":"a"}
+{"mode":"jsw","worklet":"ab","wrote":"ab"}
+{"mode":"jsw","worklet":"abc","wrote":"abc"}
+{"mode":"jsw","jsWrite":"abc"}
+{"mode":"jsw","n":1,"inField":"abc","delivered":"abc"}
+{"mode":"jsw","worklet":"a","wrote":"a"}
+{"mode":"jsw","worklet":"ab","wrote":"ab"}
+{"mode":"jsw","worklet":"abc","wrote":"abc"}
+{"mode":"jsw","jsWrite":""}
+{"mode":"jsw","jsWrite":"abc"}
+{"mode":"jsw","n":1,"inField":"abc","delivered":"abc"}

@@ -1,0 +1,24 @@
+16:49:44 text-1 type abc
+16:49:46 text-1 JS set ''
+16:49:48 text-1 JS set abc
+16:49:52 text-1 compared
+16:49:57 text-2 type abc
+16:49:59 text-2 JS set ''
+16:50:01 text-2 JS set abc
+16:50:05 text-2 compared
+16:50:10 text-3 type abc
+16:50:12 text-3 JS set ''
+16:50:14 text-3 JS set abc
+16:50:18 text-3 compared
+16:50:23 secure-1 type abc
+16:50:25 secure-1 JS set ''
+16:50:27 secure-1 JS set abc
+16:50:31 secure-1 compared
+16:50:36 secure-2 type abc
+16:50:38 secure-2 JS set ''
+16:50:40 secure-2 JS set abc
+16:50:44 secure-2 compared
+16:50:48 secure-3 type abc
+16:50:51 secure-3 JS set ''
+16:50:53 secure-3 JS set abc
+16:50:57 secure-3 compared
