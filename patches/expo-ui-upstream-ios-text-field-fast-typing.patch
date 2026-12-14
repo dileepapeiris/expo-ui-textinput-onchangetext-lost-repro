@@ -1,5 +1,5 @@
 diff --git a/packages/expo-ui/ios/SecureFieldView.swift b/packages/expo-ui/ios/SecureFieldView.swift
-index 8a6b3c9af64..42cfcdeeaaf 100644
+index 8a6b3c9af64..5f33b5e3c4a 100644
 --- a/packages/expo-ui/ios/SecureFieldView.swift
 +++ b/packages/expo-ui/ios/SecureFieldView.swift
 @@ -18,6 +18,7 @@ public struct SecureFieldProps {
@@ -32,7 +32,7 @@ index 8a6b3c9af64..42cfcdeeaaf 100644
        }
      )
    }
-@@ -114,14 +115,13 @@ private struct StatefulSecureField: View {
+@@ -114,14 +115,14 @@ private struct StatefulSecureField: View {
        }
      }
      .onChange(of: textState.value as? String) { newValue in
@@ -48,11 +48,12 @@ index 8a6b3c9af64..42cfcdeeaaf 100644
        }
 -      userMutatingState = false
 -      props.onTextChange(TextChangeEvent(value: str))
++      viewState.lastTypedText = nil
        props.onTextChangeSync?.invoke(arguments: [str])
      }
      .onChange(of: viewState.isFocused) { newValue in
 diff --git a/packages/expo-ui/ios/TextFieldView.swift b/packages/expo-ui/ios/TextFieldView.swift
-index dbfa8eaa58b..a4ef8d56858 100644
+index dbfa8eaa58b..1cd6c76cf90 100644
 --- a/packages/expo-ui/ios/TextFieldView.swift
 +++ b/packages/expo-ui/ios/TextFieldView.swift
 @@ -43,6 +43,7 @@ public final class TextFieldState: ViewState<TextFieldProps>, ExpoSwiftUI.Focusa
@@ -86,7 +87,7 @@ index dbfa8eaa58b..a4ef8d56858 100644
        }
      )
    }
-@@ -221,14 +222,13 @@ private struct StatefulTextField: View {
+@@ -221,14 +222,14 @@ private struct StatefulTextField: View {
          }
        }
        .onChange(of: textState.value as? String) { newValue in
@@ -102,10 +103,11 @@ index dbfa8eaa58b..a4ef8d56858 100644
          }
 -        userMutatingState = false
 -        props.onTextChange(TextChangeEvent(value: str))
++        viewState.lastTypedText = nil
          props.onTextChangeSync?.invoke(arguments: [str])
        }
        .onChange(of: viewState.isFocused) { newValue in
-@@ -252,8 +252,6 @@ private struct StatefulSelectableTextField: View {
+@@ -252,8 +253,6 @@ private struct StatefulSelectableTextField: View {
    let promptText: Text?
  
    @State private var localSelection: SwiftUI.TextSelection?
@@ -114,7 +116,7 @@ index dbfa8eaa58b..a4ef8d56858 100644
  
    private var swiftUIAxis: Axis {
      props.axis == .vertical ? .vertical : .horizontal
-@@ -265,8 +263,11 @@ private struct StatefulSelectableTextField: View {
+@@ -265,8 +264,11 @@ private struct StatefulSelectableTextField: View {
        set: { newValue in
          let current = (textState.value as? String) ?? ""
          guard newValue != current else { return }
@@ -127,7 +129,7 @@ index dbfa8eaa58b..a4ef8d56858 100644
        }
      )
    }
-@@ -324,18 +325,17 @@ private struct StatefulSelectableTextField: View {
+@@ -324,18 +326,18 @@ private struct StatefulSelectableTextField: View {
        props.onSelectionChange(TextSelectionChangeEvent(start: start, end: end))
      }
      .onChange(of: textState.value as? String) { newValue in
@@ -147,6 +149,7 @@ index dbfa8eaa58b..a4ef8d56858 100644
        }
 -      userMutatingState = false
 -      props.onTextChange(TextChangeEvent(value: str))
++      viewState.lastTypedText = nil
        props.onTextChangeSync?.invoke(arguments: [str])
      }
      .onChange(of: viewState.isFocused) { newValue in
