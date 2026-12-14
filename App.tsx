@@ -103,12 +103,12 @@ export default function App() {
               <TextInput value={text} placeholder="Type here" autoCapitalize="none" autoCorrect={false} onChangeText={onChangeText} />
             )}
             {mode === 'secure' && <SecureField text={swiftText} placeholder="Password" onTextChange={onChangeText} />}
-            {mode === 'filter' && <TextField text={swiftText} placeholder="Digits only (worklet)" onTextChange={filter} />}
-            {mode === 'mask' && <TextField text={swiftText} placeholder="Phone mask (worklet)" onTextChange={mask} />}
+            {mode === 'filter' && <TextField text={swiftText} placeholder="Digits only (worklet)" modifiers={plain} onTextChange={filter} />}
+            {mode === 'mask' && <TextField text={swiftText} placeholder="Phone mask (worklet)" modifiers={plain} onTextChange={mask} />}
             {mode === 'max' && (
               <TextInput value={text} placeholder="maxLength 10" maxLength={10} autoCapitalize="none" autoCorrect={false} onChangeText={onChangeText} />
             )}
-            {mode === 'jsw' && <TextField text={swiftText} placeholder="Worklet logs only" onTextChange={logOnly} />}
+            {mode === 'jsw' && <TextField text={swiftText} placeholder="Worklet logs only" modifiers={plain} onTextChange={logOnly} />}
             {mode === 'jsws' && <SecureField text={swiftText} placeholder="Secure, worklet logs only" onTextChange={logOnly} />}
             <Button label="Compare" onPress={compare} />
             <Button label="Clear" onPress={clear} />
