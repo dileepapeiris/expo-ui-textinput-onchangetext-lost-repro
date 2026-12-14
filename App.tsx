@@ -109,6 +109,8 @@ export default function App() {
             {mode === 'jsws' && <SecureField text={swiftText} placeholder="Secure, worklet logs only" onTextChange={logOnly} />}
             <Button label="Compare" onPress={compare} />
             <Button label="Clear" onPress={clear} />
+            <Button label="JS set ''" onPress={() => jsWrite('')} />
+            <Button label="JS set abc" onPress={() => jsWrite('abc')} />
           </FieldGroup.Section>
         </FieldGroup>
       </Host>
