@@ -31,7 +31,7 @@
        }
      )
    }
-@@ -192,14 +193,14 @@
+@@ -192,14 +193,15 @@
          }
        }
        .onChange(of: state.value as? String) { newValue in
@@ -48,11 +48,12 @@
 -        userMutatingState = false
 -        props.onTextChange(["value": newValue])
 -        props.onTextChangeSync?.invoke(arguments: [newValue])
++        textManager.lastTypedText = nil
 +        props.onTextChangeSync?.invoke(arguments: [str])
        }
        .onChange(of: textManager.isFocused) { newValue in
          isFocused = newValue
-@@ -222,8 +223,6 @@
+@@ -222,8 +224,6 @@
    let promptText: Text?
  
    @State private var localSelection: SwiftUI.TextSelection?
@@ -61,7 +62,7 @@
  
    private var swiftUIAxis: Axis {
      props.axis == .vertical ? .vertical : .horizontal
-@@ -235,8 +234,11 @@
+@@ -235,8 +235,11 @@
        set: { newValue in
          let current = (state.value as? String) ?? ""
          guard newValue != current else { return }
@@ -74,7 +75,7 @@
        }
      )
    }
-@@ -294,18 +296,18 @@
+@@ -294,18 +297,19 @@
        props.onSelectionChange(["start": start, "end": end])
      }
      .onChange(of: state.value as? String) { newValue in
@@ -95,6 +96,7 @@
 -      userMutatingState = false
 -      props.onTextChange(["value": newValue])
 -      props.onTextChangeSync?.invoke(arguments: [newValue])
++      textManager.lastTypedText = nil
 +      props.onTextChangeSync?.invoke(arguments: [str])
      }
      .onChange(of: textManager.isFocused) { newValue in
@@ -123,7 +125,7 @@
        }
      )
    }
-@@ -102,14 +102,14 @@
+@@ -102,14 +102,15 @@
          }
        }
        .onChange(of: state.value as? String) { newValue in
@@ -140,6 +142,7 @@
 -        userMutatingState = false
 -        props.onTextChange(["value": newValue])
 -        props.onTextChangeSync?.invoke(arguments: [newValue])
++        textManager.lastTypedText = nil
 +        props.onTextChangeSync?.invoke(arguments: [str])
        }
        .onChange(of: textManager.isFocused) { newValue in
