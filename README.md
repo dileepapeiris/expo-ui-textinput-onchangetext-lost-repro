@@ -197,6 +197,28 @@ Media: [media/review-1/ios27](media/review-1/ios27), [media/review-1/ios26](medi
 [media/review-1/ios27-ios17-path](media/review-1/ios27-ios17-path) (screenshots, recordings, tap logs, console logs
 with every worklet call, device log line proving the iOS 17 path).
 
+### After the second review change
+
+Two more modes: `jsw` (`TextField` with a worklet that only logs) and `jsws` (the same on `SecureField`), plus two
+buttons that write from JS: **JS set ''** and **JS set abc**. `tools/jscase.sh` types `abc` at 60 ms, presses both
+buttons, then Compare. The worklet must run for `a`, `ab`, `abc` and never for the two JS writes.
+
+| Field | Device | JS-write runs | Worklet calls after a JS write |
+| --- | --- | ---: | ---: |
+| `TextField`, iOS 18+ selectable path | iPhone Duo, iOS 27.1 | 3 | 0 |
+| `SecureField` | iPhone Duo, iOS 27.1 | 3 | 0 |
+| `TextField`, iOS 18+ selectable path | iPhone 17 Pro, iOS 26.5 | 6 | 0 |
+| `SecureField` | iPhone 17 Pro, iOS 26.5 | 3 | 0 |
+| `TextField`, iOS 17 path (forced) | iPhone Duo, iOS 27.1 | 3 | 0 |
+| `SecureField` (iOS 17 path build) | iPhone Duo, iOS 27.1 | 3 | 0 |
+
+Fast typing and the worklet cases were run again on the same builds: text and secure 45 runs each with 0 lost letters
+on both devices, text 45 runs with 0 lost letters on the iOS 17 path, and the filter, mask and `maxLength` cases
+unchanged.
+
+Media: [media/review-2/ios27](media/review-2/ios27), [media/review-2/ios26](media/review-2/ios26),
+[media/review-2/ios27-ios17-path](media/review-2/ios27-ios17-path).
+
 ## Workaround
 
 Read the field with `useNativeState().get()` when the value is needed (on submit, in the request) instead of the
