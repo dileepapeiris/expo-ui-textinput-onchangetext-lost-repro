@@ -56,6 +56,11 @@ export default function App() {
     scheduleOnRN(onWorklet, value, value);
   };
 
+  const jsWrite = (value: string) => {
+    console.log(JSON.stringify({ mode, jsWrite: value }));
+    text.set(value);
+  };
+
   const compare = () => {
     const inField = text.get();
     const run = { n: runs.length + 1, inField, delivered: delivered.current };
