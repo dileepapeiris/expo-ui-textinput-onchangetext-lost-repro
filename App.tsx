@@ -1,5 +1,6 @@
 import { Button, FieldGroup, Host, TextInput, useNativeState } from '@expo/ui';
 import { SecureField, TextField } from '@expo/ui/swift-ui';
+import { autocorrectionDisabled, textInputAutocapitalization } from '@expo/ui/swift-ui/modifiers';
 import { type ComponentProps, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { scheduleOnRN } from 'react-native-worklets';
