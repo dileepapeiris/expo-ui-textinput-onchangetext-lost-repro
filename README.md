@@ -168,7 +168,7 @@ After-fix media: [media/after-fix/ios27](media/after-fix/ios27) (recording, run 
 The app now has five modes: `text` (the universal `TextInput`), `secure` (`SecureField`), `filter` (a `'worklet'`
 `onTextChange` that keeps digits only), `mask` (a `'worklet'` phone mask) and `max` (`maxLength={10}`).
 `react-native-worklets` is installed for the worklet modes. `tools/batch.sh` runs all of it; `tools/cases.sh` types
-one text at normal speed.
+one text at normal speed. Every typing step first checks that DeviceHub is frontmost and aborts otherwise.
 
 | Field | Device | Runs (5 ms, then 2 ms per key) | Runs with letters missing |
 | --- | --- | ---: | ---: |
