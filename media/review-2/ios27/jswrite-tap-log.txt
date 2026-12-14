@@ -1,0 +1,31 @@
+16:36:35 mode jsw
+16:36:48 mode jsw
+16:37:01 mode jsw
+16:37:15 mode jsws
+16:37:28 mode jsws
+16:37:41 mode jsws
+16:37:55 jswrite end
+16:36:37 text-1 type abc
+16:36:40 text-1 JS set ''
+16:36:42 text-1 JS set abc
+16:36:46 text-1 compared
+16:36:50 text-2 type abc
+16:36:53 text-2 JS set ''
+16:36:55 text-2 JS set abc
+16:36:59 text-2 compared
+16:37:04 text-3 type abc
+16:37:06 text-3 JS set ''
+16:37:08 text-3 JS set abc
+16:37:12 text-3 compared
+16:37:17 secure-1 type abc
+16:37:19 secure-1 JS set ''
+16:37:21 secure-1 JS set abc
+16:37:25 secure-1 compared
+16:37:30 secure-2 type abc
+16:37:32 secure-2 JS set ''
+16:37:35 secure-2 JS set abc
+16:37:39 secure-2 compared
+16:37:43 secure-3 type abc
+16:37:46 secure-3 JS set ''
+16:37:48 secure-3 JS set abc
+16:37:52 secure-3 compared
