@@ -51,6 +51,11 @@ export default function App() {
     scheduleOnRN(onWorklet, value, masked);
   };
 
+  const logOnly = (value: string) => {
+    'worklet';
+    scheduleOnRN(onWorklet, value, value);
+  };
+
   const compare = () => {
     const inField = text.get();
     const run = { n: runs.length + 1, inField, delivered: delivered.current };
