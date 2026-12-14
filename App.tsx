@@ -137,7 +137,7 @@ export default function App() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff', paddingTop: 64 },
-  host: { height: 250 },
+  host: { height: 330 },
   title: { fontSize: 20, fontWeight: '600', marginTop: 12, marginHorizontal: 16 },
   modes: { flexDirection: 'row', gap: 6, marginHorizontal: 16, marginTop: 6, marginBottom: 4 },
   mode: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, backgroundColor: '#eee' },
