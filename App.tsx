@@ -105,6 +105,8 @@ export default function App() {
             {mode === 'max' && (
               <TextInput value={text} placeholder="maxLength 10" maxLength={10} autoCapitalize="none" autoCorrect={false} onChangeText={onChangeText} />
             )}
+            {mode === 'jsw' && <TextField text={swiftText} placeholder="Worklet logs only" onTextChange={logOnly} />}
+            {mode === 'jsws' && <SecureField text={swiftText} placeholder="Secure, worklet logs only" onTextChange={logOnly} />}
             <Button label="Compare" onPress={compare} />
             <Button label="Clear" onPress={clear} />
           </FieldGroup.Section>
